@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - HomeVista</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== YOUR ORIGINAL CSS (UNCHANGED) ===== */
+:root{
+  --bg:#f3f6fb;
+  --accent:#f59e0b;
+  --accent-dark:#b45309;
+  --text:#1e293b;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a{text-decoration:none;color:inherit;}
+/* Navbar */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 40px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(245,158,11,0.35);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.25);
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
+
+}
+nav ul li a{
+  padding:8px 18px;          /* 🔑 consistent height */
+  line-height:1;             /* 🔑 removes extra vertical space */
+  border-radius:999px;
+  display:inline-flex;       /* 🔑 fixes text centering */
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.3s ease;
+  text-decoration: none;
+}
+
+/* gradient layer */
+nav ul li a::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  opacity:0;
+  transition:opacity 0.35s ease;
+  z-index:-1;
+}
+
+/* hover */
+nav ul li a:hover::before{
+  opacity:1;
+}
+nav ul li a:hover{
+  color:#111;
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* click */
+nav ul li a:active{
+  transform:scale(0.92);
+}
+
+/* active */
+nav ul li a.active::before{
+  opacity:1;
+  animation:gradientMove 4s ease infinite;
+}
+nav ul li a.active{
+  color:#111;
+  box-shadow:
+    0 0 12px rgba(255,221,0,0.8),
+    0 0 28px rgba(255,140,0,0.9),
+    0 0 45px rgba(255,61,0,0.8);
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+nav .logo{
+  font-size:24px;
+  font-weight:700;
+  color:#fff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+nav ul li a{
+  padding:9px 20px;
+  border-radius:999px;
+  font-weight:600;
+  color:#fff;
+  transition:0.4s ease;
+}
+
+nav ul li a:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+nav ul li a.active{
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  color:#111;
+  animation:gradientMove 4s ease infinite, neonPulse 1.8s infinite alternate;
+}
+.hero{
+  text-align:center;
+  padding:80px 20px 60px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  color:#fff;
+}
+.contact{
+  display:flex;
+  gap:40px;
+  justify-content:center;
+  padding:40px 20px;
+}
+.contact form,.contact-info{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+.contact form{max-width:600px;}
+.contact-info{max-width:450px;}
+.contact form input,
+.contact form textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+.contact form button{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  font-weight:600;
+}
+footer{
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">HomeVista</div>
+  <ul>
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'about' %}">About Us</a></li>
+    <li><a href="{% url 'sell' %}">Property Sale</a></li>
+    <li><a href="{% url 'property_list' %}">Show Model</a></li>
+    <li><a href="{% url 'contact' %}" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Contact Us</h1>
+  <p>We are here to assist you! Reach out with your questions or inquiries.</p>
+</section>
+
+<!-- Contact -->
+<section class="contact">
+  <form method="POST">
+    {% csrf_token %}
+    <h2>Send a Message</h2>
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="contact-info">
+    <h2>Contact Information</h2>
+    <p><strong>Address:</strong> 123 HomeVista Street</p>
+    <p><strong>Phone:</strong> +91 98765 43210</p>
+    <p><strong>Email:</strong> support@homevista.com</p>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 HomeVista. All rights reserved.
+</footer>
+
+</body>
+</html>

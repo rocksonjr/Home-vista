@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HomeVista | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#f59e0b;
+  --primary-dark:#b45309;
+  --dark:#1e293b;
+  --light:#f8fafc;
+}
+
+/* Reset */
+*{box-sizing:border-box;}
+
+/* Page */
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#92400e,#f59e0b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Layout */
+.auth-wrapper{
+  width:900px;
+  height:520px;
+  background:rgba(255,255,255,0.95);
+  border-radius:20px;
+  display:flex;
+  overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,0.35);
+}
+
+/* Left branding */
+.auth-brand{
+  flex:1;
+  background:linear-gradient(160deg,#b45309,#f59e0b);
+  color:#fff;
+  padding:60px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.auth-brand h1{
+  font-size:34px;
+  margin-bottom:16px;
+}
+
+.auth-brand p{
+  font-size:16px;
+  line-height:1.6;
+  opacity:0.95;
+}
+
+.auth-brand ul{
+  margin-top:24px;
+  padding-left:18px;
+}
+
+.auth-brand li{
+  margin-bottom:10px;
+}
+
+/* Right form */
+.auth-form{
+  flex:1;
+  padding:60px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.auth-form h2{
+  font-size:26px;
+  margin-bottom:24px;
+  color:var(--dark);
+}
+
+/* Inputs */
+.auth-form input{
+  width:100%;
+  padding:14px;
+  margin-bottom:18px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+  outline:none;
+  transition:0.3s;
+}
+
+.auth-form input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(245,158,11,0.25);
+}
+
+/* Button */
+.auth-form button{
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:600;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  transition:0.3s;
+}
+
+.auth-form button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(245,158,11,0.45);
+}
+
+/* Footer */
+.auth-footer{
+  margin-top:18px;
+  font-size:14px;
+  color:#555;
+}
+
+.auth-footer a{
+  color:var(--primary-dark);
+  font-weight:600;
+  text-decoration:none;
+}
+
+.auth-footer a:hover{text-decoration:underline;}
+
+/* Mobile */
+@media(max-width:900px){
+  .auth-wrapper{
+    width:95%;
+    height:auto;
+    flex-direction:column;
+  }
+  .auth-brand{
+    padding:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- Branding -->
+  <div class="auth-brand">
+    <h1>HomeVista</h1>
+    <p>
+      Discover, manage, and invest in properties with confidence.
+      HomeVista brings modern tools to modern real estate.
+    </p>
+    <ul>
+      <li>🏡 Smart property listings</li>
+      <li>📊 Real-time market insights</li>
+      <li>🔐 Secure & trusted platform</li>
+    </ul>
+  </div>
+
+  <!-- Login Form -->
+  <div class="auth-form">
+    <h2>Welcome</h2>
+
+    {% if error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'signin' %}">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Sign In</button>
+    </form>
+
+    <div class="auth-footer">
+        <p>Don’t have an account? <a href="{% url 'signup' %}">Create one</a></p>
+        <p><a href="{% url 'home' %}">Back to home</a></p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

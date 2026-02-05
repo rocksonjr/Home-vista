@@ -1,0 +1,311 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Listings - HomeVista</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f3f6fb;
+  --accent:#f59e0b;
+  --accent-dark:#b45309;
+}
+
+/* ===== BASE ===== */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+
+  /* ✅ STICKY FOOTER FIX */
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 40px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(245,158,11,0.35);
+  backdrop-filter:blur(14px);
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:12px;
+}
+nav ul li a{
+  padding:9px 20px;
+  border-radius:999px;
+  font-weight:600;
+  color:#fff;
+  text-decoration:none;
+}
+nav ul li a.active{
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  color:#111;
+}
+
+/* ===== MAIN CONTENT ===== */
+main{
+  flex:1; /* ✅ pushes footer down */
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== PROPERTY CARD ===== */
+.property-card{
+  background:#fff;
+  border-radius:16px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  position:relative;
+}
+
+/* IMAGE */
+.image-wrapper{
+  position:relative;
+}
+.property-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+/* ===== HOVER OVERLAY ===== */
+.property-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  color:#fff;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:left;
+  opacity:0;
+  transition:0.3s;
+  pointer-events:none;
+}
+.property-card:hover .property-overlay{
+  opacity:1;
+}
+.property-overlay h4{
+  color:#fbbf24;
+  margin-bottom:8px;
+}
+.property-overlay p{
+  font-size:14px;
+  margin:4px 0;
+}
+
+/* ===== BUTTONS ===== */
+.buy-btn{
+  background:#f28c28;
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.delete-btn{
+  background:#dc2626;
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.property-card button,
+.property-card form{
+  position:relative;
+  z-index:5;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.modal-content{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  max-width:400px;
+  width:100%;
+  position:relative;
+}
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ===== MODAL EFFECT ===== */
+body.modal-open nav,
+body.modal-open main,
+body.modal-open footer{
+  filter:blur(2px);
+  pointer-events:none;
+}
+body.modal-open .modal{
+  pointer-events:auto;
+  filter:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(135deg,#f59e0b,#b45309);
+  color:#fff;
+  text-align:center;
+  padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div style="font-weight:700;color:#fff;">HomeVista</div>
+  <ul>
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+    <li><a href="{% url 'sell' %}">Property Sale</a></li>
+    <li><a href="{% url 'property_list' %}" class="active">Show Model</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<main>
+<div class="container">
+
+<p style="grid-column:1/-1;font-weight:600;">
+  Total properties: {{ properties|length }}
+</p>
+
+{% for p in properties %}
+<div class="property-card">
+
+  <div class="image-wrapper">
+    <img src="{% if p.image %}{{ MEDIA_URL }}{{ p.image }}{% else %}{% static 'images/default.jpg' %}{% endif %}">
+    <div class="property-overlay">
+      <h4>{{ p.title }}</h4>
+      <p>Type: {{ p.property_type }}</p>
+      <p>Price: ₹ {{ p.price }}</p>
+      <p>Area: {{ p.area }} sq.ft</p>
+      <p>City: {{ p.city }}</p>
+      <p>{{ p.description|truncatechars:70 }}</p>
+    </div>
+  </div>
+
+  <h3>{{ p.title }}</h3>
+
+  <div style="display:flex;gap:10px;justify-content:center;">
+    <button class="buy-btn" onclick="openPropertyModal('{{ p.title }}')">Buy</button>
+
+    {% if current_user_email == p.owner_email %}
+    <form method="POST" action="{% url 'delete_property' p.id %}">
+      {% csrf_token %}
+      <button class="delete-btn"
+              onclick="return confirm('Delete this property?')">Delete</button>
+    </form>
+    {% endif %}
+  </div>
+
+</div>
+{% empty %}
+<p>No properties available.</p>
+{% endfor %}
+
+</div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  © 2025 HomeVista Services. All rights reserved.
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="modal" id="propertyModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="propertyTitle"></h3>
+
+    <form id="buyForm" onsubmit="submitForm(event)">
+      <input type="text" placeholder="Your Name" required style="width:100%;padding:10px;margin:10px 0;">
+      <input type="email" placeholder="Email" required style="width:100%;padding:10px;margin:10px 0;">
+      <input type="tel" placeholder="Phone Number" required style="width:100%;padding:10px;margin:10px 0;">
+      <button type="submit" style="width:100%;padding:10px;background:#f59e0b;color:#fff;border:none;border-radius:8px;">
+        Submit
+      </button>
+    </form>
+
+    <p id="successMsg" style="display:none;color:green;text-align:center;margin-top:15px;">
+      Agent will reach you soon!!
+    </p>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("propertyModal");
+const titleEl = document.getElementById("propertyTitle");
+const form = document.getElementById("buyForm");
+const successMsg = document.getElementById("successMsg");
+
+function openPropertyModal(name){
+  titleEl.innerText = "You selected: " + name;
+  form.style.display = "block";
+  successMsg.style.display = "none";
+  modal.style.display = "flex";
+  document.body.classList.add("modal-open");
+}
+
+function closeModal(){
+  modal.style.display = "none";
+  document.body.classList.remove("modal-open");
+}
+
+function submitForm(e){
+  e.preventDefault();
+  form.style.display = "none";
+  successMsg.style.display = "block";
+  setTimeout(closeModal, 2500);
+}
+
+window.onclick = (e) => {
+  if(e.target === modal) closeModal();
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,601 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeVista</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#f59e0b;
+  --primary-dark:#b45309;
+  --text:#1e293b;
+  --bg:#f5f7fa;
+  --card:#fff;
+}
+
+/* Base */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit;}
+
+/* ===== GLASS NAVBAR ===== */
+/* Navbar */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 40px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(245,158,11,0.35);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.25);
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
+}
+nav ul li a{
+  padding:8px 18px;          /* 🔑 consistent height */
+  line-height:1;             /* 🔑 removes extra vertical space */
+  border-radius:999px;
+  display:inline-flex;       /* 🔑 fixes text centering */
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.3s ease;
+}
+
+/* gradient layer */
+nav ul li a::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  opacity:0;
+  transition:opacity 0.35s ease;
+  z-index:-1;
+}
+
+/* hover */
+nav ul li a:hover::before{
+  opacity:1;
+}
+nav ul li a:hover{
+  color:#111;
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* click */
+nav ul li a:active{
+  transform:scale(0.92);
+}
+
+/* active */
+nav ul li a.active::before{
+  opacity:1;
+  animation:gradientMove 4s ease infinite;
+}
+nav ul li a.active{
+  color:#111;
+  box-shadow:
+    0 0 12px rgba(255,221,0,0.8),
+    0 0 28px rgba(255,140,0,0.9),
+    0 0 45px rgba(255,61,0,0.8);
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+nav .logo{
+  font-size:24px;
+  font-weight:700;
+  color:#fff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+nav ul li a{
+  padding:9px 20px;
+  border-radius:999px;
+  font-weight:600;
+  color:#fff;
+  transition:0.4s ease;
+}
+
+nav ul li a:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+nav ul li a.active{
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  color:#111;
+  animation:gradientMove 4s ease infinite, neonPulse 1.8s infinite alternate;
+}
+
+
+/* ACTIVE PILL */
+nav ul li a.active{
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  color:#111;
+  animation:gradientMove 4s ease infinite, neonPulse 1.8s infinite alternate;
+  box-shadow:
+    0 0 12px rgba(255,221,0,0.8),
+    0 0 28px rgba(255,140,0,0.9),
+    0 0 45px rgba(255,61,0,0.8);
+}
+nav ul li a:active{
+  transform:scale(0.92);
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes neonPulse{
+  from{
+    box-shadow:
+      0 0 10px rgba(255,221,0,0.6),
+      0 0 25px rgba(255,140,0,0.7),
+      0 0 40px rgba(255,61,0,0.6);
+  }
+  to{
+    box-shadow:
+      0 0 16px rgba(255,221,0,1),
+      0 0 35px rgba(255,140,0,1),
+      0 0 55px rgba(255,61,0,1);
+  }
+}
+
+/* Login button */
+.login-btn{
+  background:#fff;
+  color:var(--primary-dark);
+  padding:8px 16px;
+  border-radius:999px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+.login-btn:hover{background:#fffacd;}
+
+/* Mobile */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding:120px 20px;
+  background:linear-gradient(90deg,var(--primary-dark),var(--primary));
+  color:#fff;
+}
+.hero h1{font-size:48px;margin-bottom:20px;}
+.hero p{
+  max-width:650px;
+  margin:auto;
+  font-size:18px;
+  margin-bottom:30px;
+}
+.hero .btn{
+  padding:14px 28px;
+  background:#fff;
+  color:var(--primary);
+  border-radius:10px;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+}
+.hero .btn:hover{background:#fffacd;}
+
+/* ===== FEATURES ===== */
+.features{
+  padding:80px 20px;
+  max-width:1200px;
+  margin:auto;
+  text-align:center;
+}
+.features h2{font-size:32px;margin-bottom:40px;}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.feature{
+  background:var(--card);
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+.feature:hover{transform:translateY(-8px);}
+.feature h3{color:var(--primary);margin-bottom:15px;}
+
+/* ===== ABOUT ===== */
+.about{
+  display:flex;
+  gap:40px;
+  align-items:center;
+  padding:80px 20px;
+  max-width:1000px;
+  margin:auto;
+  flex-wrap:wrap;
+}
+.about img{
+  max-width:250px;
+  border-radius:20px;
+}
+.about-text h2{color:var(--primary-dark);margin-bottom:20px;}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--primary);
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  margin-top:60px;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  display:flex;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+.modal-content{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  max-width:400px;
+  width:100%;
+  position:relative;
+}
+.modal-content h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:var(--primary-dark);
+}
+.modal-content input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+.modal-content button{
+  width:100%;
+  padding:12px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+.modal-content p{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+}
+.modal-content p a{
+  color:var(--primary-dark);
+  font-weight:600;
+  cursor:pointer;
+}
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    position:absolute;
+    top:70px;
+    right:20px;
+    flex-direction:column;
+    background:rgba(245,158,11,0.9);
+    backdrop-filter:blur(14px);
+    padding:20px;
+    border-radius:14px;
+    width:200px;
+  }
+  nav ul.show{display:flex;}
+  .menu-toggle{display:block;}
+}
+.user-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-container">
+    <div class="logo">HomeVista</div>
+
+    {% if request.session.username %}
+      <div class="user-name">Hello, {{ request.session.username }}</div>
+    {% endif %}
+  </div>
+
+  <div class="menu-toggle">☰</div>
+
+  <ul>
+  <li>
+    <a href="{% url 'home' %}"
+       class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+       Home
+    </a>
+  </li>
+
+  <li>
+    <a href="{% url 'about' %}"
+       class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+       About Us
+    </a>
+  </li>
+
+  <li>
+    <a href="{% url 'sell' %}"
+       class="{% if request.resolver_match.url_name == 'sell' %}active{% endif %}">
+       Property Sale
+    </a>
+  </li>
+
+  <li>
+    <a href="{% url 'property_list' %}"
+       class="{% if request.resolver_match.url_name == 'property_list' %}active{% endif %}">
+       Show Model
+    </a>
+  </li>
+
+  <li>
+    <a href="{% url 'contact' %}"
+       class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+       Contact
+    </a>
+  </li>
+
+  {% if request.session.user_name %}
+    <!-- LOGGED IN -->
+    <li class="user-box">
+      <img src="{% static 'icons/user.png' %}" class="avatar">
+      <span>Hi, {{ request.session.user_name }}</span>
+      <a href="{% url 'logout' %}" class="login-btn">Logout</a>
+    </li>
+  {% else %}
+    <!-- NOT LOGGED IN -->
+    <li><a href="{% url 'signin' %}" class="login-btn">Login</a></li>
+  {% endif %}
+</ul>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Find Your Dream Property</h1>
+  <p>Explore the best properties for buying, selling, and renting with ease.</p>
+  <a href="{% url 'property_list' %}"><button class="btn">Get Started</button></a>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2>Why Choose HomeVista?</h2>
+  <p style="max-width:650px;margin:0 auto 50px;color:#475569;">
+    We combine technology, trust, and transparency to help you find the perfect property faster.
+  </p>
+
+  <div class="feature-grid">
+
+    <div class="feature">
+      <h3>📍 Accurate Listings</h3>
+      <p>
+        Every property is verified with real images, correct pricing, and up-to-date availability.
+      </p>
+      <ul style="margin-top:12px;text-align:left;color:#475569;font-size:14px;">
+        <li>✔ Verified sellers</li>
+        <li>✔ Real photos</li>
+        <li>✔ No fake listings</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>🔒 Trusted Platform</h3>
+      <p>
+        Your data and transactions are protected with industry-standard security practices.
+      </p>
+      <ul style="margin-top:12px;text-align:left;color:#475569;font-size:14px;">
+        <li>✔ Secure login</li>
+        <li>✔ Safe payments</li>
+        <li>✔ Privacy focused</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>💨 Fast & Responsive</h3>
+      <p>
+        Enjoy a smooth experience across desktop, tablet, and mobile devices.
+      </p>
+      <ul style="margin-top:12px;text-align:left;color:#475569;font-size:14px;">
+        <li>✔ Mobile friendly</li>
+        <li>✔ Quick search</li>
+        <li>✔ Instant contact</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+
+  <img src="https://i.pinimg.com/1200x/8f/76/89/8f7689943cd3173ee1bf5daff517b6b7.jpg" alt="HomeVista">
+
+  <div class="about-text">
+    <h2>About HomeVista</h2>
+
+    <p style="margin-bottom:15px;">
+      HomeVista is a modern real estate platform designed to make buying and selling properties
+      simple, transparent, and stress-free.
+    </p>
+
+    <p style="margin-bottom:20px;">
+      Whether you are searching for a dream home, an investment property, or listing your own,
+      HomeVista connects you with verified listings and genuine buyers.
+    </p>
+
+    <!-- STATS -->
+    <div style="display:flex;gap:25px;flex-wrap:wrap;margin-top:25px;">
+      <div>
+        <h3 style="color:#f59e0b;">500+</h3>
+        <p style="font-size:14px;color:#475569;">Properties Listed</p>
+      </div>
+      <div>
+        <h3 style="color:#f59e0b;">300+</h3>
+        <p style="font-size:14px;color:#475569;">Happy Clients</p>
+      </div>
+      <div>
+        <h3 style="color:#f59e0b;">20+</h3>
+        <p style="font-size:14px;color:#475569;">Cities Covered</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section style="background:#fff;padding:50px 20px;text-align:center;">
+  <h2 style="margin-bottom:30px;">Trusted by Thousands</h2>
+
+  <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;">
+    <div>
+      <h3 style="color:#f59e0b;">✔ Verified Listings</h3>
+      <p style="color:#475569;font-size:14px;">No brokers. No fake ads.</p>
+    </div>
+    <div>
+      <h3 style="color:#f59e0b;">✔ Expert Agents</h3>
+      <p style="color:#475569;font-size:14px;">Professional guidance</p>
+    </div>
+    <div>
+      <h3 style="color:#f59e0b;">✔ Quick Support</h3>
+      <p style="color:#475569;font-size:14px;">We’re here to help</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>© 2025 HomeVista. All rights reserved.</footer>
+
+<!--{% if not request.session.username %}-->
+<!--<div class="modal" id="loginModal" style="display:none;">-->
+<!--  <div class="modal-content">-->
+<!--    <span class="close" id="closeModal">&times;</span>-->
+
+<!--    &lt;!&ndash; LOGIN &ndash;&gt;-->
+<!--    <div id="loginForm">-->
+<!--      <h2>Login</h2>-->
+<!--      <form method="POST" action="{% url 'signin' %}">-->
+<!--        {% csrf_token %}-->
+<!--        <input type="email" name="email" placeholder="Email" required>-->
+<!--        <input type="password" name="password" placeholder="Password" required>-->
+<!--        <button type="submit">Login</button>-->
+<!--      </form>-->
+<!--      <p>Don’t have an account? <a href="{% url 'signup' %}" id="showRegister">Register</a></p>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; REGISTER &ndash;&gt;-->
+<!--    <div id="registerForm" style="display:block;">-->
+<!--      <h2>Register</h2>-->
+<!--      <form method="POST" action="{% url 'signup' %}">-->
+<!--        {% csrf_token %}-->
+<!--        <input type="text" name="name" placeholder="Full Name" required>-->
+<!--        <input type="email" name="email" placeholder="Email" required>-->
+<!--        <input type="password" name="password" placeholder="Password" required>-->
+<!--        <button type="submit">Sign Up</button>-->
+<!--      </form>-->
+<!--      <p>Already have an account? <a href="{% url 'signin' %}" id="showLogin">Login</a></p>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+<!--{% endif %}-->
+<!--{% if request.session.username %}-->
+<!--  <p>Welcome, {{ request.session.username }} | <a href="{% url 'logout' %}">Logout</a></p>-->
+<!--{% else %}-->
+<!--  <button id="openModal">Login / Register</button>-->
+<!--{% endif %}-->
+
+<!--&lt;!&ndash; Trigger button (anywhere on homepage) &ndash;&gt;-->
+<!--<button id="openModal">Login / Register</button>-->
+
+<script>
+  const openModalBtn = document.getElementById("openModal");
+  const closeModal = document.getElementById("closeModal");
+  const showRegister = document.getElementById("showRegister");
+  const showLogin = document.getElementById("showLogin");
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+
+  openModalBtn.onclick = () => modal.style.display = "block";
+  closeModal.onclick = () => modal.style.display = "none";
+
+  showRegister.onclick = () => {
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+  };
+  showLogin.onclick = () => {
+    registerForm.style.display = "none";
+    loginForm.style.display = "block";
+  };
+
+  window.onclick = (e) => {
+    if (e.target == modal) modal.style.display = "none";
+  };
+</script>
+
+
+</body>
+</html>

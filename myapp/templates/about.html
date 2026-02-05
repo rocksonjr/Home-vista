@@ -1,0 +1,391 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - HomeVista</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f3f6fb;
+  --accent:#f59e0b;
+  --accent-dark:#b45309;
+  --text:#1e293b;
+}
+
+/* Base */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a{text-decoration:none;color:inherit;}
+
+/* Navbar */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 40px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(245,158,11,0.35);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.25);
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
+}
+nav ul li a{
+  padding:8px 18px;          /* 🔑 consistent height */
+  line-height:1;             /* 🔑 removes extra vertical space */
+  border-radius:999px;
+  display:inline-flex;       /* 🔑 fixes text centering */
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.3s ease;
+}
+
+/* gradient layer */
+nav ul li a::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  opacity:0;
+  transition:opacity 0.35s ease;
+  z-index:-1;
+}
+
+/* hover */
+nav ul li a:hover::before{
+  opacity:1;
+}
+nav ul li a:hover{
+  color:#111;
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* click */
+nav ul li a:active{
+  transform:scale(0.92);
+}
+
+/* active */
+nav ul li a.active::before{
+  opacity:1;
+  animation:gradientMove 4s ease infinite;
+}
+nav ul li a.active{
+  color:#111;
+  box-shadow:
+    0 0 12px rgba(255,221,0,0.8),
+    0 0 28px rgba(255,140,0,0.9),
+    0 0 45px rgba(255,61,0,0.8);
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+nav .logo{
+  font-size:24px;
+  font-weight:700;
+  color:#fff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+nav ul li a{
+  padding:9px 20px;
+  border-radius:999px;
+  font-weight:600;
+  color:#fff;
+  transition:0.4s ease;
+}
+
+nav ul li a:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+nav ul li a.active{
+  background:linear-gradient(120deg,#ffdd00,#ff8c00,#ff3d00);
+  background-size:300% 300%;
+  color:#111;
+  animation:gradientMove 4s ease infinite, neonPulse 1.8s infinite alternate;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  padding:90px 20px 50px;
+  background:linear-gradient(135deg,#f59e0b,#b45309);
+  color:#fff;
+}
+
+.hero h1{font-size:38px;}
+.hero p{max-width:700px;margin:auto;color:#fff7e6;}
+
+/* About */
+.about{
+  max-width:1100px;
+  margin:50px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.about img{
+  max-width:350px;
+  width:100%;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  display:block;
+  margin:auto;
+}
+
+footer{
+  background:#f59e0b;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  margin-top:70px;
+}
+
+    /* Section titles */
+.section-title{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:20px;
+  color:var(--accent-dark);
+}
+
+/* Text center helper */
+.center-text{
+  max-width:800px;
+  margin:0 auto 50px;
+  text-align:center;
+  color:#475569;
+}
+
+/* Stats */
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  margin:60px 0;
+}
+.stat{
+  background:#fff;
+  padding:25px 35px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  text-align:center;
+}
+.stat h3{
+  color:var(--accent);
+  font-size:32px;
+}
+.stat p{
+  font-size:14px;
+  color:#475569;
+}
+
+/* Values */
+.values{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+.value-card{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  transition:0.3s ease;
+}
+.value-card:hover{
+  transform:translateY(-6px);
+}
+.value-card h4{
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+/* CTA strip */
+.cta{
+  background:linear-gradient(135deg,#f59e0b,#b45309);
+  color:#fff;
+  text-align:center;
+  padding:70px 20px;
+  margin-top:80px;
+}
+.cta h2{
+  margin-bottom:15px;
+}
+.cta p{
+  max-width:700px;
+  margin:0 auto 25px;
+  color:#fff7e6;
+}
+.cta a{
+  background:#fff;
+  color:var(--accent-dark);
+  padding:14px 28px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">HomeVista</div>
+  <ul>
+    <li>
+      <a href="{% url 'home' %}"
+         class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+         Home
+      </a>
+    </li>
+
+    <li>
+      <a href="{% url 'about' %}"
+         class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+         About Us
+      </a>
+    </li>
+
+    <li>
+      <a href="{% url 'sell' %}"
+         class="{% if request.resolver_match.url_name == 'sell' %}active{% endif %}">
+         Property Sale
+      </a>
+    </li>
+
+    <li>
+      <a href="{% url 'property_list' %}"
+         class="{% if request.resolver_match.url_name == 'property_list' %}active{% endif %}">
+         Show Model
+      </a>
+    </li>
+
+    <li>
+      <a href="{% url 'contact' %}"
+         class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+         Contact
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>About Us</h1>
+  <p>Discover our journey, mission, and the dedicated team behind HomeVista.</p>
+</section>
+
+<!-- About -->
+<!-- ABOUT -->
+<section class="about">
+  <div>
+    <h2>Who We Are</h2>
+    <p>
+      HomeVista is a next-generation real estate platform built to simplify
+      property buying and selling through technology, transparency, and trust.
+    </p>
+    <p>
+      We help buyers discover verified homes and enable owners to list properties
+      effortlessly — all in one secure place.
+    </p>
+  </div>
+
+  <div>
+    <img src="https://i.pinimg.com/1200x/8f/76/89/8f7689943cd3173ee1bf5daff517b6b7.jpg"
+         alt="HomeVista">
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <h3>500+</h3>
+    <p>Verified Properties</p>
+  </div>
+  <div class="stat">
+    <h3>300+</h3>
+    <p>Happy Clients</p>
+  </div>
+  <div class="stat">
+    <h3>20+</h3>
+    <p>Cities Covered</p>
+  </div>
+</section>
+
+<section style="max-width:1100px;margin:0 auto;padding:0 20px;">
+  <h2 class="section-title">Our Core Values</h2>
+  <p class="center-text">
+    Everything we build at HomeVista is guided by strong principles
+    that put people first.
+  </p>
+
+  <div class="values">
+    <div class="value-card">
+      <h4>🏡 Transparency</h4>
+      <p>
+        Clear property details, honest pricing, and zero hidden charges.
+      </p>
+    </div>
+
+    <div class="value-card">
+      <h4>🔒 Trust & Security</h4>
+      <p>
+        Verified listings and secure handling of user data at all times.
+      </p>
+    </div>
+
+    <div class="value-card">
+      <h4>⚡ Simplicity</h4>
+      <p>
+        Easy navigation, quick property discovery, and smooth user experience.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <h2>Ready to Find Your Dream Property?</h2>
+  <p>
+    Explore verified listings or list your own property in just a few steps.
+  </p>
+  <a href="{% url 'property_list' %}">Explore Properties</a>
+</section>
+
+
+<footer>
+  &copy; 2025 HomeVista. All rights reserved.
+</footer>
+
+</body>
+</html>
